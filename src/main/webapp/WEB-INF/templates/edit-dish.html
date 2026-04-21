@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bai 3 - Chinh sua mon an</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 640px; margin: 30px auto; line-height: 1.4; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        .actions { margin-top: 16px; display: flex; gap: 10px; }
+        button, a { padding: 8px 14px; border: 1px solid #999; text-decoration: none; color: #111; background: #f4f4f4; }
+    </style>
+</head>
+<body>
+<h1>Chinh sua thong tin mon an</h1>
+
+<form method="post" th:object="${dish}" th:action="@{|/bai3/edit/${dish.id}|}">
+    <label for="id">ID</label>
+    <input id="id" type="text" th:field="*{id}" readonly>
+
+    <label for="name">Ten mon an</label>
+    <input id="name" type="text" th:field="*{name}" required>
+
+    <label for="price">Gia (VND)</label>
+    <input id="price" type="number" min="0" step="1000" th:field="*{price}" required>
+
+    <div class="actions">
+        <button type="submit">Luu thay doi</button>
+        <a th:href="@{/bai3/dishes}">Quay lai danh sach</a>
+    </div>
+</form>
+</body>
+</html>

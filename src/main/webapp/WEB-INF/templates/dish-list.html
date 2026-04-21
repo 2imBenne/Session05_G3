@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bai 3 - Danh sach mon an</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; line-height: 1.4; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f0f0f0; }
+        .msg-error { background: #ffe9e9; border: 1px solid #ff8a8a; padding: 10px; margin-bottom: 12px; }
+        .msg-success { background: #e9ffed; border: 1px solid #7bd68a; padding: 10px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<h1>Danh sach mon an (Bai 2 + Bai 3)</h1>
+
+<div class="msg-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<div class="msg-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Ten mon</th>
+        <th>Gia (VND)</th>
+        <th>Hanh dong</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.price}"></td>
+        <td>
+            <a th:href="@{|/bai3/edit/${dish.id}|}">Chinh sua</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
